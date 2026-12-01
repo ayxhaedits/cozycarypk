@@ -1,0 +1,12 @@
+{
+  "name": "luxestore-pro",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Full-featured animated e-commerce store with 3-level categories, Admin Panel, Live Chat, Traffic Analytics, and Supabase backend.",
+  "scripts": {
+    "start": "npx --yes serve . -l 3000",
+    "dev": "npx --yes serve . -l 3000"
+  },
+  "keywords": ["ecommerce", "supabase", "admin-panel", "tailwind"],
+  "license": "MIT"
+}

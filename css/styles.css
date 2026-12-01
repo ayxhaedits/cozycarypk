@@ -1,0 +1,112 @@
+/* LuxeStore Pro v4 - 15 Predefined Animations, Full ThemeVars, Hover Drawers & Responsive Rules */
+:root {
+  --primary: #0f766e;
+  --primary-hover: #0d9488;
+  --accent: #f59e0b;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --hero-gradient: linear-gradient(135deg,#0f766e 0%,#0d9488 25%,#0284c7 55%,#4f46e5 80%,#f59e0b 100%);
+  --footer-bg: linear-gradient(135deg,#042f2e,#0f766e,#0369a1,#1e1b4b);
+  --cat-size: 88px;
+  --cat-speed: 28s;
+  --cat-dir: normal;
+  --ann-speed: 22s;
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+html.dark {
+  --bg-page: #0b1120;
+  --bg-card: #111827;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #1e293b;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  max-width: 100vw;
+  touch-action: pan-x pan-y pinch-zoom;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4, .font-heading { font-family: var(--font-heading); }
+
+@keyframes annScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+.ann-track { display: flex; width: max-content; animation: annScroll var(--ann-speed) linear infinite; }
+.ann-track:hover { animation-play-state: paused; }
+
+@keyframes marqueeScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marqueeScroll var(--cat-speed) linear infinite; animation-direction: var(--cat-dir); }
+.marquee-track:hover { animation-play-state: paused; }
+
+.cat-circle-ring {
+  padding: 4px; border: 2.5px solid var(--primary); border-radius: 9999px;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+.cat-circle-ring:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.16); }
+.cat-circle-inner { width: var(--cat-size); height: var(--cat-size); }
+
+.nav-cat-item .mega-menu { opacity: 0; visibility: hidden; transform: translateY(8px); transition: all 0.22s ease; }
+.nav-cat-item:hover .mega-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.main-cat-card .subcat-drawer {
+  opacity: 0; transform: translateX(18px);
+  background: linear-gradient(90deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.82) 32%, rgba(15,23,42,0.95) 100%);
+  transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none;
+}
+.main-cat-card:hover .subcat-drawer { opacity: 1; transform: translateX(0); pointer-events: auto; }
+
+.product-card {
+  background-color: var(--bg-card); border: 1px solid var(--border-color);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 30px -10px rgba(0,0,0,0.14); border-color: var(--primary); }
+.product-card .hover-actions { opacity: 0; transform: translateX(12px); transition: all 0.25s ease; }
+.product-card:hover .hover-actions { opacity: 1; transform: translateX(0); }
+
+/* 15 Predefined Animations for Sections, Categories & Banners */
+@keyframes animFadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes animFadeDown { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes animZoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes animZoomOut { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }
+@keyframes animSlideLeft { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes animSlideRight { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes animBouncePop { 0% { opacity: 0; transform: scale(0.84) translateY(22px); } 65% { opacity: 1; transform: scale(1.03) translateY(-4px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes animFlipIn { from { opacity: 0; transform: perspective(800px) rotateX(18deg); } to { opacity: 1; transform: perspective(800px) rotateX(0); } }
+@keyframes animRotateIn { from { opacity: 0; transform: rotate(-3deg) scale(0.95); } to { opacity: 1; transform: rotate(0) scale(1); } }
+@keyframes animBlurIn { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
+@keyframes animFloatGentle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes animElasticPop { 0% { opacity: 0; transform: scale(0.75); } 70% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes animSwingIn { 0% { opacity: 0; transform: rotate(2deg) translateY(14px); } 100% { opacity: 1; transform: rotate(0) translateY(0); } }
+@keyframes animRollIn { from { opacity: 0; transform: translateX(-28px) rotate(-2deg); } to { opacity: 1; transform: translateX(0) rotate(0); } }
+@keyframes animScaleUp { from { opacity: 0; transform: scaleY(0.88); } to { opacity: 1; transform: scaleY(1); } }
+
+.anim-fade-up { animation: animFadeUp 0.55s ease-out both; }
+.anim-fade-down { animation: animFadeDown 0.55s ease-out both; }
+.anim-zoom-in { animation: animZoomIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-zoom-out { animation: animZoomOut 0.5s ease-out both; }
+.anim-slide-left { animation: animSlideLeft 0.5s ease-out both; }
+.anim-slide-right { animation: animSlideRight 0.5s ease-out both; }
+.anim-bounce-pop { animation: animBouncePop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.anim-flip-in { animation: animFlipIn 0.6s ease-out both; }
+.anim-rotate-in { animation: animRotateIn 0.55s ease-out both; }
+.anim-blur-in { animation: animBlurIn 0.55s ease-out both; }
+.anim-float-gentle { animation: animFloatGentle 3.5s ease-in-out infinite; }
+.anim-elastic-pop { animation: animElasticPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.anim-swing-in { animation: animSwingIn 0.5s ease-out both; }
+.anim-roll-in { animation: animRollIn 0.55s ease-out both; }
+.anim-scale-up { animation: animScaleUp 0.5s ease-out both; }
+
+.themed-footer { background: var(--footer-bg); color: #f8fafc; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
